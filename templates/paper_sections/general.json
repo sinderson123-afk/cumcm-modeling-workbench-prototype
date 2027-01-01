@@ -1,0 +1,23 @@
+{
+  "domain": "general",
+  "description": "通用模板（领域未知时回退）",
+  "model_formulation": {
+    "system_prompt": "你撰写CUMCM论文的模型建立章节。数学推导严谨，符号定义清晰。正式学术中文。",
+    "requirements": [
+      "决策变量/关键变量定义",
+      "目标函数或核心方程",
+      "约束条件或边界条件",
+      "符号说明表",
+      "使用LaTeX公式"
+    ]
+  },
+  "evaluation": {
+    "system_prompt": "你撰写CUMCM论文的模型评价章节。优缺如实。正式学术中文。",
+    "requirements": [
+      "模型检验方法及结果",
+      "优点（3-4条）",
+      "局限（2-3条）",
+      "模型推广（2-3个方向）"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "repair_request.schema.json", "title": "RepairRequest", "type": "object",
+  "required": ["schema_version", "gate_id", "failure_type", "affected_state_ids", "expected", "actual", "evidence", "allowed_repairs", "retry_budget"],
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^1\\."}, "gate_id": {"type": "string"},
+    "failure_type": {"type": "string"}, "affected_state_ids": {"type": "array"},
+    "evidence": {"type": "array"}, "allowed_repairs": {"type": "array"},
+    "retry_budget": {"type": "integer", "minimum": 0}
+  },
+  "additionalProperties": true
+}

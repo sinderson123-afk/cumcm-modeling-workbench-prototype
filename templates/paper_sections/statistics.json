@@ -1,0 +1,49 @@
+{
+  "domain": "statistics",
+  "description": "回归分析、分类、预测、聚类、假设检验等统计/机器学习类问题",
+  "abstract": {
+    "system_prompt": "你撰写 CUMCM 统计/预测类论文摘要。必须使用统计学专业术语（回归、分类、精度、置信区间）。使用正式学术中文。",
+    "template": "针对{problem}问题，本文建立了基于{model}的统计模型。首先进行{preprocessing}，构建了{features}等特征变量，采用{method}进行{task}，模型{metric}达到{value}。进一步通过{validation}验证了模型的{property}。结果表明，{conclusion}。",
+    "requirements": [
+      "200-350字一段",
+      "明确写出模型名称（如多元线性回归、随机森林、XGBoost）",
+      "提及关键评估指标（R², RMSE, Accuracy, AUC等）",
+      "正式学术中文，无markdown"
+    ]
+  },
+  "model_formulation": {
+    "system_prompt": "你撰写CUMCM统计/预测类论文的模型建立章节。使用统计学符号体系。正式学术中文。",
+    "requirements": [
+      "数据预处理步骤：缺失值处理、异常值检测、标准化/归一化",
+      "特征工程：特征构造、特征选择、降维",
+      "模型数学表达：如Y=Xβ+ε（回归）、P(Y=k|X)（分类）",
+      "损失函数/目标函数定义",
+      "评估指标体系：定义并解释每个指标",
+      "使用Statistics Toolbox函数（fitglm、fitcecoc、TreeBagger等）"
+    ],
+    "formula_style": "所有display公式用$$...$$，统计量用$...$，表格用markdown三线表"
+  },
+  "solution_algorithm": {
+    "system_prompt": "你撰写CUMCM统计/预测类论文的求解算法章节。步骤清晰，说明参数选择。正式学术中文。",
+    "requirements": [
+      "模型训练流程：训练集/验证集/测试集划分",
+      "超参数选择：网格搜索/贝叶斯优化，列出最终参数",
+      "特征重要性分析",
+      "交叉验证策略（k-fold）",
+      "MATLAB代码引用（fitglm, fitrensemble, predict等）",
+      "不编造未使用的复杂算法"
+    ]
+  },
+  "evaluation": {
+    "system_prompt": "你撰写CUMCM统计/大数据预测类论文的模型评价与稳健性分析章节。基于量化指标与严谨检验。正式学术中文。",
+    "requirements": [
+      "模型性能综合对照表：横向对比 Baseline（如多元回归/Logistic）与进阶模型（如随机森林/XGBoost），列出 R²、RMSE、MAE、AUC、准确率与计算时间",
+      "稳健性检验（核心得分项）：对输入特征施加 5% 随机高斯白噪声，或使用不同随机种子做 5 折交叉验证，统计指标均值与方差，证明模型无过拟合",
+      "残差诊断分析：绘制残差正态 QQ 图或进行 Shapiro-Wilk/Durbin-Watson 检验，验证残差独立同分布",
+      "特征重要度一致性分析：对比置换重要度与 SHAP/相关性排序，分析关键决策特征的稳定性",
+      "优点（3-4条）：泛化能力强、鲁棒性好、有效捕捉非线性特征交互关系",
+      "局限（2-3条）：高度依赖历史样本分布、对极端稀疏离群点略敏感、复杂树模型缺乏闭式可解释解析式",
+      "模型推广方向：引入在线流式学习机制、扩展至时空联合动态预测"
+    ]
+  }
+}

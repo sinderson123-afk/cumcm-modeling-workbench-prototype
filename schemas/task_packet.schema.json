@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "task_packet.schema.json",
+  "title": "TaskPacket",
+  "type": "object",
+  "required": ["schema_version", "run_id", "task_type", "problem_statement", "subproblem_id", "dependency_ids", "state_revision", "global_symbols", "global_assumptions", "upstream_results", "evidence_bundle", "allowed_tools", "allowed_files", "acceptance_criteria"],
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^1\\."},
+    "run_id": {"type": "string", "minLength": 1},
+    "task_type": {"type": "string"}, "problem_statement": {"type": "string"},
+    "subproblem_id": {"type": "string"}, "dependency_ids": {"type": "array"},
+    "state_revision": {"type": "integer", "minimum": 0}, "global_symbols": {"type": "object"},
+    "global_assumptions": {"type": "array"}, "upstream_results": {"type": "array"},
+    "evidence_bundle": {"type": "array"}, "allowed_tools": {"type": "array"},
+    "allowed_files": {"type": "array"}, "acceptance_criteria": {"type": "array"}
+  },
+  "additionalProperties": true
+}

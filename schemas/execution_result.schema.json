@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "execution_result.schema.json",
+  "title": "ExecutionResult",
+  "type": "object",
+  "required": ["schema_version", "run_id", "execution_id", "status", "values_and_units", "random_seed", "parameters", "artifacts", "stdout_summary", "stderr_summary", "data_hashes", "parameter_hash", "downstream_exports"],
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^1\\."}, "run_id": {"type": "string"},
+    "execution_id": {"type": "string", "minLength": 1},
+    "subproblem_id": {"type": "string"},
+    "status": {"enum": ["succeeded", "failed", "cancelled", "timed_out"]},
+    "values_and_units": {"type": "array"}, "random_seed": {"type": ["integer", "null"]},
+    "parameters": {"type": "object"}, "artifacts": {"type": "array"},
+    "stdout_summary": {"type": "string"}, "stderr_summary": {"type": "string"},
+    "data_hashes": {"type": "object"}, "parameter_hash": {"type": "string"},
+    "downstream_exports": {"type": "array"},
+    "reproducibility": {"type": "object"},
+    "state_revision": {"type": ["integer", "null"]},
+    "state_hash": {"type": "string"},
+    "validation_failure": {"type": ["string", "null"]}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"schema_version": {"const": "1.1"}},
+        "required": ["schema_version"]
+      },
+      "then": {
+        "required": ["subproblem_id", "reproducibility", "state_revision", "state_hash"],
+        "properties": {
+          "subproblem_id": {"type": "string", "minLength": 1},
+          "reproducibility": {
+            "type": "object",
+            "required": ["mode"],
+            "properties": {
+              "mode": {"enum": ["seeded", "deterministic_no_rng", "unseeded_random"]}
+            }
+          },
+          "state_revision": {"type": "integer", "minimum": 0},
+          "state_hash": {"type": "string", "minLength": 1},
+          "data_hashes": {"type": "object", "minProperties": 1},
+          "parameter_hash": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {"const": "1.1"},
+          "status": {"const": "succeeded"}
+        },
+        "required": ["schema_version", "status"]
+      },
+      "then": {
+        "properties": {
+          "reproducibility": {
+            "properties": {
+              "mode": {"enum": ["seeded", "deterministic_no_rng"]}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {"const": "1.1"},
+          "status": {"const": "succeeded"},
+          "reproducibility": {
+            "properties": {"mode": {"const": "seeded"}},
+            "required": ["mode"]
+          }
+        },
+        "required": ["schema_version", "status", "reproducibility"]
+      },
+      "then": {"properties": {"random_seed": {"type": "integer"}}}
+    }
+  ],
+  "additionalProperties": true
+}

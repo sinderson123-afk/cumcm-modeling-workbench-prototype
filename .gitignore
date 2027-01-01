@@ -1,0 +1,104 @@
+# ═══════════════════════════════════════
+#  国赛数字资产中央控制台 — .gitignore
+# ═══════════════════════════════════════
+
+# 敏感文件
+.env
+*.key
+*.pem
+credentials.json
+service-account.json
+
+
+# 备份 & 缓存
+backups/
+embed_cache.json
+Knowledge_Index.csv
+*.pyc
+__pycache__/
+*.pyo
+
+# 日志
+pipeline.log
+append_log.txt
+*.log
+
+# 临时文件
+temp_*
+_temp*
+*.tmp
+*.png
+*.swp
+*~
+
+# 编辑器 PID
+.editor_pid
+
+# IDE / 编辑器
+.vscode/
+.idea/
+*.sublime-workspace
+
+# OS
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Streamlit
+.streamlit/
+
+# 大文件附件
+_staging/
+_later*/
+
+# RAG 向量索引库
+VectorDB/
+
+# 建模工作台输出
+workspace/
+runs/
+*.m
+!tests/**/*.m
+
+# Python 虚拟环境
+.venv/
+venv/
+env/
+
+# Agent 状态 & 日志
+Agent1_Status.json
+Agent1_Log.txt
+agent1_cmd.txt
+
+# 测试输出
+tests/results/
+
+# ChromeDB 持久化
+chroma.sqlite3
+*.chroma/
+
+# 原始数据输入（大文件，不纳入版本库）
+Inbox/
+
+# MCM/ICM 原始论文与附件体积较大；Git 仅保存转换后的 Markdown 语料
+Database/MCMICM/**/*.pdf
+Database/MCMICM/**/*.zip
+Database/MCMICM/**/*.csv
+Database/MCMICM/**/*.xlsx
+Database/MCMICM/**/*.xls
+Database/MCMICM/**/*.mat
+Database/MCMICM/**/*.doc
+Database/MCMICM/**/*.docx
+Database/MCMICM/**/*.png
+Database/MCMICM/**/*.jpg
+Database/MCMICM/**/*.jpeg
+Database/MCMICM/**/*.tex
+Database/MCMICM/**/*.txt
+Database/MCMICM/**/*.m
+
+# Third-party corpora & local generated indexes (never committed in public v1 archive)
+Database/
+Yearly_Mapped_Graph.json
+Yearly_Clusters.json
+Knowledge_Index_MCMICM.csv
+methods_and_benchmarks.json
